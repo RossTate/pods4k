@@ -78,7 +78,7 @@ public fun DoubleArray.toImmutableArray(): ImmutableDoubleArray {
 /**
  * Returns an [ImmutableArray] with the contents of this array.
  */
-public fun <T> Array<T>.toImmutableArray(): ImmutableArray<T> {
+public fun <T> local Array<T>.toImmutableArray(): ImmutableArray<T> {
     return ImmutableArray.copyFrom(source = this, startIndex = 0, size = size)
 }
 

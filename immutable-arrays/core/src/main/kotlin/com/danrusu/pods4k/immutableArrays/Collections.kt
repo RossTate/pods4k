@@ -18,7 +18,7 @@ import kotlin.jvm.JvmName
 /**
  * Returns an [ImmutableArray] with the contents of [this] collection.
  */
-public fun <T> Iterable<T>.toImmutableArray(): ImmutableArray<T> {
+public fun <T> local Iterable<T>.toImmutableArray(): ImmutableArray<T> {
     val initialCapacity = when (this) {
         is Collection<T> -> size
         else -> 10

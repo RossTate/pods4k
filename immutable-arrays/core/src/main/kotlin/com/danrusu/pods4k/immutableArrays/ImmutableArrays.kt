@@ -1627,7 +1627,7 @@ public fun <T> ImmutableArray<T?>.requireNoNulls(): ImmutableArray<T> {
  * Returns a single Immutable Array with all the elements from all nested collections.
  */
 @JvmName("flatten_Iterable_GENERIC")
-public fun <T> ImmutableArray<Iterable<T>>.flatten(): ImmutableArray<T> {
+public fun <T> ImmutableArray<Iterable<T>_{local}>.flatten(): ImmutableArray<T> {
     return buildImmutableArray {
         for (nestedCollection in this@flatten) {
             this@buildImmutableArray.addAll(nestedCollection)

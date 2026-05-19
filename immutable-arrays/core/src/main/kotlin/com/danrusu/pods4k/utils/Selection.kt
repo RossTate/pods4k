@@ -39,7 +39,7 @@ internal value class Selection private constructor(
     /**
      * Creates a selection spanning [numElements] and keeps track which elements pass the selection [predicate].
      */
-    constructor(numElements: Int, predicate: (index: Int) -> Boolean) : this(
+    constructor(numElements: Int, local predicate: (index: Int) -> Boolean) : this(
         values = createBackingArray(numElements),
     ) {
         if (numElements == 0) return

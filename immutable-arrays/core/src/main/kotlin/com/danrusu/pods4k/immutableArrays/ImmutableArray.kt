@@ -485,7 +485,7 @@ public value class ImmutableArray<out T> @PublishedApi internal constructor(
     /**
      * Returns an Immutable Array containing only the elements matching the given [predicate].
      */
-    public inline fun filter(crossinline predicate: (element: T) -> Boolean): ImmutableArray<T> {
+    public inline fun filter(predicate: (element: T) -> Boolean): ImmutableArray<T> {
         if (isEmpty()) return this
 
         val selection = Selection(numElements = size) { index -> predicate(this[index]) }
@@ -495,7 +495,7 @@ public value class ImmutableArray<out T> @PublishedApi internal constructor(
     /**
      * Returns an Immutable Array containing only the elements matching the given [predicate].
      */
-    public inline fun filterIndexed(crossinline predicate: (index: Int, element: T) -> Boolean): ImmutableArray<T> {
+    public inline fun filterIndexed(predicate: (index: Int, element: T) -> Boolean): ImmutableArray<T> {
         if (isEmpty()) return this
 
         val selection = Selection(numElements = size) { index -> predicate(index, this[index]) }
@@ -505,7 +505,7 @@ public value class ImmutableArray<out T> @PublishedApi internal constructor(
     /**
      * Returns an Immutable Array containing only the elements that don't match the [predicate].
      */
-    public inline fun filterNot(crossinline predicate: (element: T) -> Boolean): ImmutableArray<T> {
+    public inline fun filterNot(predicate: (element: T) -> Boolean): ImmutableArray<T> {
         if (isEmpty()) return this
 
         val selection = Selection(numElements = size) { index -> !predicate(this[index]) }
@@ -536,7 +536,7 @@ public value class ImmutableArray<out T> @PublishedApi internal constructor(
      * the second contains the other elements.
      */
     @Suppress("UNCHECKED_CAST")
-    public fun partition(predicate: (element: T) -> Boolean): Pair<ImmutableArray<T>, ImmutableArray<T>> {
+    public fun partition(local predicate: (element: T) -> Boolean): Pair<ImmutableArray<T>, ImmutableArray<T>> {
         val selection = Selection(numElements = size) { index -> predicate(this[index]) }
         val numSelectedElements = selection.numSelectedElements
 
@@ -615,7 +615,7 @@ public value class ImmutableArray<out T> @PublishedApi internal constructor(
      * @return the first element having the smallest value according to the provided [comparator].
      * @throws NoSuchElementException if this ImmutableArray is empty
      */
-    public fun minWith(comparator: Comparator<in T>): T {
+    public fun minWith(local comparator: Comparator<in T>): T {
         var minElement = first()
         if (size == 1) return minElement
 
@@ -631,7 +631,7 @@ public value class ImmutableArray<out T> @PublishedApi internal constructor(
     /**
      * Returns the first element having the smallest value according to the provided [comparator] or null if empty.
      */
-    public fun minWithOrNull(comparator: Comparator<in T>): T? {
+    public fun minWithOrNull(local comparator: Comparator<in T>): T? {
         return if (isEmpty()) null else minWith(comparator)
     }
 
@@ -639,7 +639,7 @@ public value class ImmutableArray<out T> @PublishedApi internal constructor(
      * @return the first element having the largest value according to the provided [comparator].
      * @throws NoSuchElementException if this ImmutableArray is empty
      */
-    public fun maxWith(comparator: Comparator<in T>): T {
+    public fun maxWith(local comparator: Comparator<in T>): T {
         var maxElement = first()
         if (size == 1) return maxElement
 
@@ -655,7 +655,7 @@ public value class ImmutableArray<out T> @PublishedApi internal constructor(
     /**
      * Returns the first element having the largest value according to the provided [comparator] or null if empty.
      */
-    public fun maxWithOrNull(comparator: Comparator<in T>): T? {
+    public fun maxWithOrNull(local comparator: Comparator<in T>): T? {
         return if (isEmpty()) null else maxWith(comparator)
     }
 
@@ -665,7 +665,7 @@ public value class ImmutableArray<out T> @PublishedApi internal constructor(
      *
      * The sort is _stable_ so equal elements preserve their order relative to each other after sorting.
      */
-    public inline fun <R : Comparable<R>> sortedBy(crossinline selector: (element: T) -> R?): ImmutableArray<T> {
+    public inline fun <R : Comparable<R>> sortedBy(selector: (element: T) -> R?): ImmutableArray<T> {
         return sortedWith(compareBy(selector))
     }
 
@@ -676,7 +676,7 @@ public value class ImmutableArray<out T> @PublishedApi internal constructor(
      * The sort is _stable_ so equal elements preserve their order relative to each other after sorting.
      */
     public inline fun <R : Comparable<R>> sortedByDescending(
-        crossinline selector: (element: T) -> R?,
+        selector: (element: T) -> R?,
     ): ImmutableArray<T> {
         return sortedWith(compareByDescending(selector))
     }
@@ -686,7 +686,7 @@ public value class ImmutableArray<out T> @PublishedApi internal constructor(
      * according to the specified [comparator].
      */
     @Suppress("UNCHECKED_CAST")
-    public fun sortedWith(comparator: Comparator<in T>): ImmutableArray<T> {
+    public fun sortedWith(local comparator: Comparator<in T>): ImmutableArray<T> {
         if (size <= 1) return this
 
         val backingArray = arrayOfNulls<Any?>(size) as Array<T>
@@ -737,7 +737,7 @@ public value class ImmutableArray<out T> @PublishedApi internal constructor(
     /**
      * Returns an Immutable Array containing only the elements having distinct keys returned by the [selector]
      */
-    public inline fun <K> distinctBy(crossinline selector: (element: T) -> K): ImmutableArray<T> {
+    public inline fun <K> distinctBy(selector: (element: T) -> K): ImmutableArray<T> {
         if (size <= 1) return this
 
         val keys = HashSet<K>()
@@ -772,7 +772,7 @@ public value class ImmutableArray<out T> @PublishedApi internal constructor(
          * Returns an ImmutableArray with the first [size] elements copied from [source] starting from [startIndex].
          */
         public fun <T> copyFrom(
-            source: Array<T>,
+            local source: Array<T>,
             startIndex: Int,
             size: Int,
         ): ImmutableArray<T> {
@@ -795,13 +795,13 @@ public value class ImmutableArray<out T> @PublishedApi internal constructor(
      * @param initialCapacity The initial capacity of the temporary array where the values are
      * accumulated.  A larger value reduces the number of times it's resized as elements get added.
      */
-    public class Builder<T>(initialCapacity: Int = 10) {
+    public local class Builder<T>(initialCapacity: Int = 10) {
         public var size: Int = 0
             private set
 
         private var values: Array<Any?> = arrayOfNulls(initialCapacity)
 
-        public fun add(element: T): Builder<T> {
+        public fun add(element: T): Builder<T>_{this} {
             ensureCapacity(size + 1)
             values[size++] = element
             return this
@@ -814,21 +814,21 @@ public value class ImmutableArray<out T> @PublishedApi internal constructor(
             add(element)
         }
 
-        public fun addAll(elements: Array<out T>): Builder<T> {
+        public fun addAll(local elements: Array<out T>): Builder<T>_{this} {
             ensureCapacity(size + elements.size)
             System.arraycopy(elements, 0, values, size, elements.size)
             size += elements.size
             return this
         }
 
-        public fun addAll(elements: ImmutableArray<T>): Builder<T> {
+        public fun addAll(elements: ImmutableArray<T>): Builder<T>_{this} {
             ensureCapacity(size + elements.size)
             System.arraycopy(elements.values, 0, values, size, elements.size)
             size += elements.size
             return this
         }
 
-        public fun addAll(elements: Iterable<T>): Builder<T> {
+        public fun addAll(local elements: Iterable<T>): Builder<T>_{this} {
             if (elements is Collection) {
                 ensureCapacity(size + elements.size)
                 for (element in elements) {
@@ -842,7 +842,7 @@ public value class ImmutableArray<out T> @PublishedApi internal constructor(
             return this
         }
 
-        public fun addAll(elements: Sequence<T>): Builder<T> {
+        public fun addAll(local elements: Sequence<T>): Builder<T>_{this} {
             elements.forEach { add(it) }
             return this
         }

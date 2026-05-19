@@ -67,7 +67,7 @@ public fun <T> immutableArrayOf(): ImmutableArray<T> = emptyImmutableArray()
 /**
  * Returns an [ImmutableArray] containing the specified [values].
  */
-public fun <T> immutableArrayOf(vararg values: T): ImmutableArray<T> {
+public fun <T> immutableArrayOf(local vararg values: T): ImmutableArray<T> {
     return ImmutableArray.copyFrom(source = values, startIndex = 0, size = values.size)
 }
 
@@ -131,7 +131,7 @@ public fun immutableArrayOf(vararg values: Double): ImmutableDoubleArray {
  * Returns an [ImmutableArray] containing only the non-null values.
  */
 @JvmName("immutableArrayOfNotNull_GENERIC")
-public fun <T : Any> immutableArrayOfNotNull(vararg values: T?): ImmutableArray<T> {
+public fun <T : Any> immutableArrayOfNotNull(local vararg values: T?): ImmutableArray<T> {
     return buildImmutableArray {
         for (value in values) {
             if (value != null) {
@@ -258,7 +258,7 @@ public fun immutableArrayOfNotNull(vararg values: Double?): ImmutableDoubleArray
  */
 public fun <T> buildImmutableArray(
     initialCapacity: Int = 10,
-    body: ImmutableArray.Builder<T>.() -> Unit,
+    local body: local ImmutableArray.Builder<T>.() -> Unit,
 ): ImmutableArray<T> {
     val builder = ImmutableArray.Builder<T>(initialCapacity = initialCapacity)
     return builder.apply(body).build()
